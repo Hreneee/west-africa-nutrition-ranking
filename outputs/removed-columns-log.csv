@@ -66,4 +66,4 @@ Conversion factor for calculating total protein from total nitrogen,"Removed bef
 "Inositol hexaphosphate (IP6)
 (mg)","Removed before model construction as metadata, duplicate representation, redundant total, or non-criterion field."
 "Carbohydrate, available; calculated by difference
-(g)",Replaced by net_carbs = total carbohydrate - fiber.
+(g)",Available carbohydrate copied unchanged to legacy net_carbs column; fiber is already excluded by the source definition.

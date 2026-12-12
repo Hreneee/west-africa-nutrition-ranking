@@ -1,0 +1,80 @@
+{
+  "baseline_commit": "c58aaccfb2acd9ce448aa9dc61213ee3a1166eef",
+  "foods_ranked": 834,
+  "ranked_food_set_unchanged": true,
+  "weights_unchanged": true,
+  "spearman_rho": 0.9999901739837872,
+  "top10_order_unchanged": true,
+  "foods_with_changed_rank": 268,
+  "maximum_absolute_rank_change": 7,
+  "foods_with_score_change_above_1e_12": 834,
+  "maximum_absolute_score_change": 0.00023008211130992606,
+  "mean_absolute_score_change": 4.861276049730651e-05,
+  "negative_available_carbohydrate_values": 0,
+  "corrected_mean": 0.08885071937375215,
+  "corrected_median": 0.0708012994840398,
+  "corrected_p10": 0.06191031763588447,
+  "corrected_p90": 0.12958612859727267,
+  "top10": [
+    {
+      "Code": "04_007",
+      "Food name in English": "Carrot, boiled* (without salt), drained",
+      "topsis_score": 0.7904049082929502,
+      "rank": 1.0
+    },
+    {
+      "Code": "04_043",
+      "Food name in English": "Onion, fresh, boiled* (without salt), drained",
+      "topsis_score": 0.7808397617660878,
+      "rank": 2.0
+    },
+    {
+      "Code": "04_075",
+      "Food name in English": "Jute mallow (bush-okra), leaves, dried",
+      "topsis_score": 0.613190514656727,
+      "rank": 3.0
+    },
+    {
+      "Code": "06_039",
+      "Food name in English": "Benniseed, dried, raw",
+      "topsis_score": 0.6015382377909185,
+      "rank": 4.0
+    },
+    {
+      "Code": "04_031",
+      "Food name in English": "Cowpea, leaves, dried",
+      "topsis_score": 0.5134685555158054,
+      "rank": 5.0
+    },
+    {
+      "Code": "01_001",
+      "Food name in English": "Fonio, white, whole grains, raw",
+      "topsis_score": 0.4292268824671041,
+      "rank": 6.0
+    },
+    {
+      "Code": "09_057",
+      "Food name in English": "Shrimp (crayfish), whole, dried",
+      "topsis_score": 0.3843709429875628,
+      "rank": 7.0
+    },
+    {
+      "Code": "04_069",
+      "Food name in English": "Turnip, boiled* (without salt), drained",
+      "topsis_score": 0.308136077773574,
+      "rank": 8.0
+    },
+    {
+      "Code": "07_018",
+      "Food name in English": "Beef liver, boiled* (without salt), drained",
+      "topsis_score": 0.2814016521814138,
+      "rank": 9.0
+    },
+    {
+      "Code": "04_055",
+      "Food name in English": "Pumpkin, leaves, dried",
+      "topsis_score": 0.2704116058922388,
+      "rank": 10.0
+    }
+  ]
+}

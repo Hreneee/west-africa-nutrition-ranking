@@ -30,7 +30,7 @@ from config import (
     RAW_WAFCT_FILE,
     RDI,
     TOPSIS_ID_COLUMNS,
-    TOTAL_CARBS_COLUMN,
+    AVAILABLE_CARBS_SOURCE_COLUMN,
 )
 
 PALETTE = {
@@ -142,7 +142,7 @@ def apply_food_eligibility(base):
 
 
 def clean_base():
-    """Step 1: load raw WAFCT, remove non-criteria fields, and create net carbs."""
+    """Step 1: load WAFCT and preserve its available-carbohydrate values."""
     ensure_dirs()
     if not RAW_WAFCT_FILE.exists():
         raise FileNotFoundError(f"Raw WAFCT file not found: {RAW_WAFCT_FILE}")
@@ -151,9 +151,9 @@ def clean_base():
     raw = raw[raw["Code"].notna()].copy()
     raw = raw[raw["Code"].astype(str).str.match(r"^\d{2}_\d+$")].copy()
 
-    # Net carbs replaces total carbohydrates so fiber can remain a benefit
-    # criterion while carbohydrate load is treated as a cost criterion.
-    raw[NET_CARBS_COLUMN] = as_number(raw[TOTAL_CARBS_COLUMN]) - as_number(raw[FIBER_COLUMN])
+    # WAFCT available carbohydrate already excludes fiber (WAFCT 2019 guide, p. 12).
+    # Keep the legacy output name for compatibility; do not subtract fiber again.
+    raw[NET_CARBS_COLUMN] = as_number(raw[AVAILABLE_CARBS_SOURCE_COLUMN])
 
     model_columns = [item["column"] for item in NUTRIENTS if item["column"] in raw.columns or item["column"] == NET_CARBS_COLUMN]
     keep_columns = [col for col in ID_COLUMNS if col in raw.columns] + model_columns
@@ -168,7 +168,7 @@ def clean_base():
     for column in BASE_DROP_COLUMNS:
         if column in raw.columns:
             removed.append({"column": column, "reason": "Removed before model construction as metadata, duplicate representation, redundant total, or non-criterion field."})
-    removed.append({"column": TOTAL_CARBS_COLUMN, "reason": "Replaced by net_carbs = total carbohydrate - fiber."})
+    removed.append({"column": AVAILABLE_CARBS_SOURCE_COLUMN, "reason": "Available carbohydrate copied unchanged to legacy net_carbs column; fiber is already excluded by the source definition."})
     pd.DataFrame(removed).drop_duplicates().to_csv(OUTPUT_DIR / "removed-columns-log.csv", index=False)
     return base
 
@@ -380,7 +380,7 @@ def nutrient_display_label(row_or_value, max_len=42):
     """Use readable nutrient labels in figures while leaving source data intact."""
     key_labels = {
         "protein": "Protein",
-        "net_carbs": "Net carbs",
+        "net_carbs": "Available carbohydrate",
         "fiber": "Fiber",
         "calcium": "Calcium",
         "iron": "Iron",
@@ -668,7 +668,9 @@ def run_pipeline(threshold=DEFAULT_MISSINGNESS_THRESHOLD):
         f"foods-ranked={len(results)}",
         f"foods-after-complete-case-filter={filtered_rows}",
         f"foods-removed-for-missing-retained-nutrients={removed_rows}",
-        f"top-food={results.iloc[0]['Food name in English']}"
+        f"top-food={results.iloc[0]['Food name in English']}",
+        "carbohydrate-handling=WAFCT available carbohydrate copied unchanged to legacy net_carbs column; no fiber subtraction; carbohydrate is cost; fiber is benefit",
+        "missing-data-handling=complete-case filtering after missingness threshold; no mean imputation"
     ]
     (OUTPUT_DIR / "pipeline-run-summary.txt").write_text("\n".join(summary))
     print("\n".join(summary))

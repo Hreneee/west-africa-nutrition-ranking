@@ -1,0 +1,19 @@
+{
+  "foods": 834,
+  "criteria": 17,
+  "max_score_reproduction_error": 7.91033905045424e-16,
+  "mean": 0.08885071937375252,
+  "median": 0.07080129948404015,
+  "p10": 0.061910317635884844,
+  "p90": 0.12958612859727325,
+  "negative_carbohydrate_foods": 0,
+  "minimum_available_carbohydrate": 0.0,
+  "corpus_records": 675,
+  "unique_pmids": 675,
+  "empty_abstracts": 8,
+  "support_sum": 243,
+  "complete_on_scored_17": 868,
+  "iron_share_squared_weight_sum": 0.8753688595729909,
+  "raw_matrix_sha256": "64897b54680134265f75200c139265a4a8bac80200bb1a0a5e15a9dd4a3d1496",
+  "corpus_sha256": "7425fe5b7324dc64b9226b6cba8328e31623441e22618ecdf7bf6c21f95511f9"
+}

@@ -2,7 +2,7 @@ nutrient_key,nutrient_name,missing_fraction,missing_percent,retained
 protein,"Protein, total
 (g)",0.001,0.1,True
 net_carbs,"net_carbs
-(g)",0.001,0.1,True
+(g)",0.0,0.0,True
 fiber,"Fibre, total dietary or [fibre, crude]
 (g)",0.001,0.1,True
 calcium,"Calcium

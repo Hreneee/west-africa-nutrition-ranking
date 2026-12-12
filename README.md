@@ -25,6 +25,62 @@ The latest run summary is saved at:
 outputs/pipeline-run-summary.txt
 ```
 
+## Corrected Results (December 12, 2026)
+
+The full pipeline was rerun at the default 10% missingness threshold with the same raw workbook and cached 675-record PubMed corpus. Available carbohydrate is now copied from WAFCT without subtracting fiber a second time, consistent with the source definition in the [WAFCT user guide, p. 12](https://www.fao.org/4/ca7779b/CA7779B.PDF). The `net_carbs` name remains only as a compatibility identifier. The correction removes all 66 negative carbohydrate values previously present among ranked foods; the corrected minimum is 0 g/100 g.
+
+The food set (834 entries), scored criteria (17), and literature weights are unchanged. There are 243 nutrient–record matches; iron accounts for 123 (50.6173% of total weight), protein for 32 (13.1687%), vitamin A for 23 (9.4650%), and zinc and folate for 15 each (6.1728%).
+
+### Effect on the previous ranking
+
+Relative to commit `c58aaccfb2acd9ce448aa9dc61213ee3a1166eef`:
+
+- All 834 scores change by more than 10⁻¹²; maximum absolute score change is 0.000230082 and mean absolute change is 0.000048613.
+- 268 foods change rank; the largest absolute movement is 7 places.
+- Spearman rank correlation is 0.999990174.
+- The top ten foods and their order are unchanged.
+- Corrected mean score is 0.088850719 and median is 0.070801299; the 10th and 90th percentiles are 0.061910318 and 0.129586129.
+
+### Corrected top ten
+
+| Rank | WAFCT code | Food | TOPSIS score |
+|---:|---|---|---:|
+| 1 | 04_007 | Carrot, boiled* (without salt), drained | 0.790404908 |
+| 2 | 04_043 | Onion, fresh, boiled* (without salt), drained | 0.780839762 |
+| 3 | 04_075 | Jute mallow (bush-okra), leaves, dried | 0.613190515 |
+| 4 | 06_039 | Benniseed, dried, raw | 0.601538238 |
+| 5 | 04_031 | Cowpea, leaves, dried | 0.513468556 |
+| 6 | 01_001 | Fonio, white, whole grains, raw | 0.429226882 |
+| 7 | 09_057 | Shrimp (crayfish), whole, dried | 0.384370943 |
+| 8 | 04_069 | Turnip, boiled* (without salt), drained | 0.308136078 |
+| 9 | 07_018 | Beef liver, boiled* (without salt), drained | 0.281401652 |
+| 10 | 04_055 | Pumpkin, leaves, dried | 0.270411606 |
+
+Asterisks in food names are retained from the source's calculated-food notation. Scores describe relative nutritional profiles under the configured weights. The high iron values for boiled carrot (65.2 mg/100 g) and boiled onion (62.9 mg/100 g) remain unchanged; they also appear in the published WAFCT and still need source-level verification.
+
+### Supplementary weighting checks on the corrected pipeline
+
+These revision analyses use the same 834 foods and recompute normalization, ideals, and scores in each scenario. Correlations compare average ranks; top-ten overlap counts shared foods.
+
+| Scenario | Spearman correlation | Top-ten overlap | Carrot rank | Onion rank |
+|---|---:|---:|---:|---:|
+| Equal weights | 0.689822 | 2/10 | 31 | 33 |
+| Half iron weight | 0.960196 | 8/10 | 1 | 2 |
+| No iron weight | 0.728729 | 1/10 | 550 | 684 |
+
+Equal weighting places lamb liver, stewed as part of a recipe, first; removing iron's weight places boiled beef liver first. These tests show the influence of weighting choices. Independent TOPSIS calculation matches the corrected pipeline to a maximum absolute difference below 10⁻¹². A completeness check finds 868 eligible foods complete on the final 17 criteria, versus 834 after the implemented 25-variable filter; that filtering policy has not been changed in this correction.
+
+### Reproducing the correction and checks
+
+```bash
+python -m unittest discover -s tests
+python scripts/run-pipeline.py
+python scripts/compare_carbohydrate_correction.py
+python scripts/revision_diagnostics.py --repo . --out outputs/revision-diagnostics
+```
+
+The comparison script reads the archived commit from local Git history. Outputs are `outputs/carbohydrate-correction-summary.json`, `outputs/carbohydrate-correction-comparison.csv`, and `outputs/revision-diagnostics/`. Raw food data and the PubMed cache are unchanged. The supplementary diagnostics were added during manuscript revision and are separate from the original pipeline design.
+
 ## Directory Layout
 
 ```text
@@ -126,13 +182,13 @@ dashboard/
 
 It demonstrates how the research pipeline could be translated into a public-facing decision-support interface. The prototype includes KPI cards, search and filter controls, score and literature-signal charts, a searchable results table, and interpretation notes.
 
-The dashboard currently uses realistic sample records in:
+The dashboard currently uses a hard-coded subset derived from the pre-correction pipeline in:
 
 ```text
 dashboard/src/data/sampleDashboardData.ts
 ```
 
-The sample data is intentionally isolated so it can be replaced later with parsed CSV/JSON exports from the real pipeline.
+This prototype snapshot is not automatically refreshed by the pipeline; use the processed CSV files and the corrected results below for current numerical results. No dashboard deployment accompanies this correction.
 
 Run locally:
 
@@ -188,8 +244,8 @@ Operations:
 - Keep valid WAFCT food rows.
 - Preserve food identifiers: `Code`, `Food name in English`, and `Scientific name`.
 - Remove non-nutrients fields such as water, ash, alcohol, energy, metadata, conversion factors, redundant totals, and duplicate nutrient forms.
-- Replace total carbohydrate with `net_carbs = total_carbs - fiber`.
-- Remove total carbohydrate from the model after constructing net carbs.
+- Copy WAFCT available carbohydrate directly into the legacy `net_carbs` column. WAFCT already excludes fiber when calculating this variable, so no further fiber subtraction is performed.
+- Retain fiber as a separate benefit criterion and available carbohydrate as a cost criterion. The legacy column and nutrient key are retained for compatibility with existing exports and term dictionaries.
 
 Outputs:
 

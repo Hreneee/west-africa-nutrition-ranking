@@ -32,4 +32,4 @@ nutrient_name,ideal_best,ideal_worst,direction
 "Zinc
 (mg)",0.0109913656440171,0.0,benefit
 "net_carbs
-(g)",-0.0004497731008011,0.0014909499809537,cost
+(g)",0.0,0.0013741560309522,cost

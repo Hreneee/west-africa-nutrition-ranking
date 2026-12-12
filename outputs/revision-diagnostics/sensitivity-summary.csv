@@ -1,0 +1,5 @@
+scenario,spearman_rho,top10_overlap,top_code,top_food,carrot_rank,onion_rank
+Corrected,1.0,10,04_007,"Carrot, boiled* (without salt), drained",1,2
+Equal weights,0.689822228955859,2,07_132,"Lamb liver, stewed* (as part of a recipe)",31,33
+Half iron weight,0.9601955116578339,8,04_007,"Carrot, boiled* (without salt), drained",1,2
+No iron weight,0.728728930674305,1,07_018,"Beef liver, boiled* (without salt), drained",550,684

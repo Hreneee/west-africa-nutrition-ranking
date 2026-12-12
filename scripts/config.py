@@ -14,8 +14,9 @@ DEFAULT_MISSINGNESS_THRESHOLD = 0.10
 ID_COLUMNS = ["Code", "Food name in English", "Scientific name"]
 TOPSIS_ID_COLUMNS = ["Code", "Food name in English"]
 
-TOTAL_CARBS_COLUMN = "Carbohydrate, available; calculated by difference\n(g)"
+AVAILABLE_CARBS_SOURCE_COLUMN = "Carbohydrate, available; calculated by difference\n(g)"
 FIBER_COLUMN = "Fibre, total dietary or [fibre, crude]\n(g)"
+# Legacy output identifier; stores available carbohydrate without further subtraction.
 NET_CARBS_COLUMN = "net_carbs\n(g)"
 
 # These fields are not model criteria. Some are metadata, some are redundant
@@ -34,7 +35,7 @@ BASE_DROP_COLUMNS = [
     "Alcohol\n(g)",
     "Ash\n(g)",
     "Fat, total or [fat, derived by analysis using continuous extraction]\n(g)",
-    TOTAL_CARBS_COLUMN,
+    AVAILABLE_CARBS_SOURCE_COLUMN,
     "Vitamin A (expressed in retinol equivalents)\n(mcg)",
     "Retinol\n(mcg)",
     "Beta-carotene equivalents or [beta-carotene]\n(mcg)",

@@ -1,0 +1,609 @@
+{
+  "foodRecords": [
+    {
+      "id": "04_007",
+      "food": "Carrot, boiled, drained",
+      "category": "Vegetables",
+      "rank": 1,
+      "finalScore": 0.7904049082929502,
+      "keyNutrients": [
+        "Iron",
+        "Vitamin A",
+        "Fibre"
+      ],
+      "equal": 31,
+      "half": 1,
+      "zero": 550
+    },
+    {
+      "id": "04_043",
+      "food": "Onion, fresh, boiled, drained",
+      "category": "Vegetables",
+      "rank": 2,
+      "finalScore": 0.7808397617660878,
+      "keyNutrients": [
+        "Iron",
+        "Copper",
+        "Fibre"
+      ],
+      "equal": 33,
+      "half": 2,
+      "zero": 684
+    },
+    {
+      "id": "04_075",
+      "food": "Jute mallow leaves, dried",
+      "category": "Vegetables",
+      "rank": 3,
+      "finalScore": 0.613190514656727,
+      "keyNutrients": [
+        "Iron",
+        "Riboflavin",
+        "Vitamin B6"
+      ],
+      "equal": 11,
+      "half": 3,
+      "zero": 24
+    },
+    {
+      "id": "06_039",
+      "food": "Benniseed, dried, raw",
+      "category": "Nuts and seeds",
+      "rank": 4,
+      "finalScore": 0.6015382377909185,
+      "keyNutrients": [
+        "Iron",
+        "Copper",
+        "Magnesium"
+      ],
+      "equal": 27,
+      "half": 4,
+      "zero": 237
+    },
+    {
+      "id": "04_031",
+      "food": "Cowpea leaves, dried",
+      "category": "Vegetables",
+      "rank": 5,
+      "finalScore": 0.5134685555158054,
+      "keyNutrients": [
+        "Copper",
+        "Iron",
+        "Riboflavin"
+      ],
+      "equal": 12,
+      "half": 5,
+      "zero": 21
+    },
+    {
+      "id": "01_001",
+      "food": "Fonio, white whole grains, raw",
+      "category": "Cereals and grains",
+      "rank": 6,
+      "finalScore": 0.42922688246710416,
+      "keyNutrients": [
+        "Iron",
+        "Magnesium",
+        "Fibre"
+      ],
+      "equal": 46,
+      "half": 6,
+      "zero": 289
+    },
+    {
+      "id": "09_057",
+      "food": "Shrimp, whole, dried",
+      "category": "Fish and seafood",
+      "rank": 7,
+      "finalScore": 0.3843709429875628,
+      "keyNutrients": [
+        "Vitamin B12",
+        "Copper",
+        "Calcium"
+      ],
+      "equal": 14,
+      "half": 7,
+      "zero": 14
+    },
+    {
+      "id": "04_069",
+      "food": "Turnip, boiled, drained",
+      "category": "Vegetables",
+      "rank": 8,
+      "finalScore": 0.30813607777357405,
+      "keyNutrients": [
+        "Iron",
+        "Vitamin C",
+        "Copper"
+      ],
+      "equal": 179,
+      "half": 16,
+      "zero": 730
+    },
+    {
+      "id": "07_018",
+      "food": "Beef liver, boiled, drained",
+      "category": "Meat and poultry",
+      "rank": 9,
+      "finalScore": 0.28140165218141383,
+      "keyNutrients": [
+        "Vitamin B12",
+        "Vitamin A",
+        "Copper"
+      ],
+      "equal": 7,
+      "half": 8,
+      "zero": 1
+    },
+    {
+      "id": "04_055",
+      "food": "Pumpkin leaves, dried",
+      "category": "Vegetables",
+      "rank": 10,
+      "finalScore": 0.27041160589223884,
+      "keyNutrients": [
+        "Magnesium",
+        "Copper",
+        "Iron"
+      ],
+      "equal": 4,
+      "half": 17,
+      "zero": 19
+    },
+    {
+      "id": "07_089",
+      "food": "Beef liver, stewed",
+      "category": "Meat and poultry",
+      "rank": 11,
+      "finalScore": 0.2698358658991884,
+      "keyNutrients": [
+        "Vitamin B12",
+        "Vitamin A",
+        "Copper"
+      ],
+      "equal": 3,
+      "half": 9,
+      "zero": 2
+    },
+    {
+      "id": "07_054",
+      "food": "Lamb liver, boiled, drained",
+      "category": "Meat and poultry",
+      "rank": 12,
+      "finalScore": 0.2642862083144786,
+      "keyNutrients": [
+        "Vitamin B12",
+        "Vitamin A",
+        "Copper"
+      ],
+      "equal": 2,
+      "half": 11,
+      "zero": 5
+    },
+    {
+      "id": "07_132",
+      "food": "Lamb liver, stewed",
+      "category": "Meat and poultry",
+      "rank": 13,
+      "finalScore": 0.25000524967798693,
+      "keyNutrients": [
+        "Vitamin B12",
+        "Copper",
+        "Vitamin A"
+      ],
+      "equal": 1,
+      "half": 12,
+      "zero": 6
+    },
+    {
+      "id": "04_071",
+      "food": "Sicklepod leaves, dried",
+      "category": "Vegetables",
+      "rank": 14,
+      "finalScore": 0.24700441695366734,
+      "keyNutrients": [
+        "Iron",
+        "Vitamin B6",
+        "Folate"
+      ],
+      "equal": 41,
+      "half": 21,
+      "zero": 94
+    },
+    {
+      "id": "07_088",
+      "food": "Beef liver, grilled",
+      "category": "Meat and poultry",
+      "rank": 15,
+      "finalScore": 0.24528267772412712,
+      "keyNutrients": [
+        "Vitamin B12",
+        "Vitamin A",
+        "Copper"
+      ],
+      "equal": 9,
+      "half": 10,
+      "zero": 3
+    },
+    {
+      "id": "07_108",
+      "food": "Chicken liver, boiled, drained",
+      "category": "Meat and poultry",
+      "rank": 16,
+      "finalScore": 0.23818341378629324,
+      "keyNutrients": [
+        "Vitamin A",
+        "Vitamin B12",
+        "Folate"
+      ],
+      "equal": 22,
+      "half": 15,
+      "zero": 9
+    },
+    {
+      "id": "01_024",
+      "food": "Pearl millet, IKMP 6 variety, raw",
+      "category": "Cereals and grains",
+      "rank": 17,
+      "finalScore": 0.23256677153500793,
+      "keyNutrients": [
+        "Iron",
+        "Copper",
+        "Folate"
+      ],
+      "equal": 120,
+      "half": 24,
+      "zero": 223
+    },
+    {
+      "id": "01_021",
+      "food": "Pearl millet, IKMP 3 variety, raw",
+      "category": "Cereals and grains",
+      "rank": 18,
+      "finalScore": 0.23241355920685033,
+      "keyNutrients": [
+        "Iron",
+        "Copper",
+        "Folate"
+      ],
+      "equal": 112,
+      "half": 25,
+      "zero": 233
+    },
+    {
+      "id": "01_023",
+      "food": "Pearl millet, IKMP 5 variety, raw",
+      "category": "Cereals and grains",
+      "rank": 19,
+      "finalScore": 0.2323850352740279,
+      "keyNutrients": [
+        "Iron",
+        "Copper",
+        "Fibre"
+      ],
+      "equal": 110,
+      "half": 26,
+      "zero": 235
+    },
+    {
+      "id": "01_022",
+      "food": "Pearl millet, IKMP 4 variety, raw",
+      "category": "Cereals and grains",
+      "rank": 20,
+      "finalScore": 0.23221858063501713,
+      "keyNutrients": [
+        "Iron",
+        "Copper",
+        "Folate"
+      ],
+      "equal": 116,
+      "half": 27,
+      "zero": 242
+    },
+    {
+      "id": "01_025",
+      "food": "Pearl millet, IKMP 7 variety, raw",
+      "category": "Cereals and grains",
+      "rank": 21,
+      "finalScore": 0.23203329064091655,
+      "keyNutrients": [
+        "Iron",
+        "Copper",
+        "Folate"
+      ],
+      "equal": 124,
+      "half": 28,
+      "zero": 253
+    },
+    {
+      "id": "01_032",
+      "food": "Pearl millet, combined varieties, raw",
+      "category": "Cereals and grains",
+      "rank": 22,
+      "finalScore": 0.23194264375469148,
+      "keyNutrients": [
+        "Iron",
+        "Copper",
+        "Folate"
+      ],
+      "equal": 121,
+      "half": 29,
+      "zero": 261
+    },
+    {
+      "id": "01_027",
+      "food": "Pearl millet, IKMP 9 variety, raw",
+      "category": "Cereals and grains",
+      "rank": 23,
+      "finalScore": 0.2319046698177968,
+      "keyNutrients": [
+        "Iron",
+        "Copper",
+        "Folate"
+      ],
+      "equal": 119,
+      "half": 30,
+      "zero": 265
+    },
+    {
+      "id": "01_030",
+      "food": "Pearl millet, IKMP 12 variety, raw",
+      "category": "Cereals and grains",
+      "rank": 24,
+      "finalScore": 0.23189035658212945,
+      "keyNutrients": [
+        "Iron",
+        "Copper",
+        "Folate"
+      ],
+      "equal": 122,
+      "half": 31,
+      "zero": 267
+    },
+    {
+      "id": "01_018",
+      "food": "Pearl millet, IKMV 8201 variety, raw",
+      "category": "Cereals and grains",
+      "rank": 25,
+      "finalScore": 0.23185330242990937,
+      "keyNutrients": [
+        "Iron",
+        "Copper",
+        "Folate"
+      ],
+      "equal": 125,
+      "half": 32,
+      "zero": 269
+    }
+  ],
+  "nutrientSignals": [
+    {
+      "nutrient": "Iron",
+      "supportCount": 123,
+      "supportPercent": 50.617283950617285
+    },
+    {
+      "nutrient": "Protein",
+      "supportCount": 32,
+      "supportPercent": 13.168724279835391
+    },
+    {
+      "nutrient": "Vitamin A",
+      "supportCount": 23,
+      "supportPercent": 9.465020576131687
+    },
+    {
+      "nutrient": "Zinc",
+      "supportCount": 15,
+      "supportPercent": 6.172839506172839
+    },
+    {
+      "nutrient": "Folate",
+      "supportCount": 15,
+      "supportPercent": 6.172839506172839
+    },
+    {
+      "nutrient": "Vitamin C",
+      "supportCount": 7,
+      "supportPercent": 2.880658436213992
+    },
+    {
+      "nutrient": "Sodium",
+      "supportCount": 6,
+      "supportPercent": 2.4691358024691357
+    },
+    {
+      "nutrient": "Vitamin B12",
+      "supportCount": 5,
+      "supportPercent": 2.05761316872428
+    },
+    {
+      "nutrient": "Calcium",
+      "supportCount": 4,
+      "supportPercent": 1.646090534979424
+    },
+    {
+      "nutrient": "Available carbohydrate",
+      "supportCount": 3,
+      "supportPercent": 1.2345679012345678
+    },
+    {
+      "nutrient": "Magnesium",
+      "supportCount": 2,
+      "supportPercent": 0.823045267489712
+    },
+    {
+      "nutrient": "Vitamin D",
+      "supportCount": 2,
+      "supportPercent": 0.823045267489712
+    },
+    {
+      "nutrient": "Polyunsaturated fat",
+      "supportCount": 2,
+      "supportPercent": 0.823045267489712
+    },
+    {
+      "nutrient": "Phosphorus",
+      "supportCount": 1,
+      "supportPercent": 0.411522633744856
+    },
+    {
+      "nutrient": "Copper",
+      "supportCount": 1,
+      "supportPercent": 0.411522633744856
+    },
+    {
+      "nutrient": "Potassium",
+      "supportCount": 1,
+      "supportPercent": 0.411522633744856
+    },
+    {
+      "nutrient": "Fiber",
+      "supportCount": 1,
+      "supportPercent": 0.411522633744856
+    }
+  ],
+  "rdiCoverage": [
+    {
+      "food": "Carrot, boiled, drained",
+      "values": [
+        362,
+        68,
+        8,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "food": "Onion, fresh, boiled, drained",
+      "values": [
+        349,
+        0,
+        18,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "food": "Jute mallow leaves, dried",
+      "values": [
+        237,
+        107,
+        117,
+        115,
+        0,
+        95
+      ]
+    },
+    {
+      "food": "Benniseed, dried, raw",
+      "values": [
+        235,
+        0,
+        180,
+        25,
+        0,
+        63
+      ]
+    },
+    {
+      "food": "Cowpea leaves, dried",
+      "values": [
+        194,
+        33,
+        209,
+        160,
+        0,
+        90
+      ]
+    },
+    {
+      "food": "Fonio, white whole grains, raw",
+      "values": [
+        163,
+        0,
+        49,
+        30,
+        0,
+        102
+      ]
+    },
+    {
+      "food": "Shrimp, whole, dried",
+      "values": [
+        141,
+        1,
+        222,
+        35,
+        246,
+        160
+      ]
+    },
+    {
+      "food": "Turnip, boiled, drained",
+      "values": [
+        116,
+        0,
+        11,
+        3,
+        0,
+        2
+      ]
+    }
+  ],
+  "rdiNutrients": [
+    "Iron",
+    "Vitamin A",
+    "Copper",
+    "Folate",
+    "Vitamin B12",
+    "Magnesium"
+  ],
+  "scoreDistribution": [
+    {
+      "bin": "0.00–0.04",
+      "foods": 0
+    },
+    {
+      "bin": "0.04–0.08",
+      "foods": 580
+    },
+    {
+      "bin": "0.08–0.12",
+      "foods": 153
+    },
+    {
+      "bin": "0.12–0.20",
+      "foods": 63
+    },
+    {
+      "bin": "0.20–0.40",
+      "foods": 32
+    },
+    {
+      "bin": "0.40–0.60",
+      "foods": 2
+    },
+    {
+      "bin": "0.60–0.80",
+      "foods": 4
+    },
+    {
+      "bin": "0.80–1.00",
+      "foods": 0
+    }
+  ],
+  "dashboardSummary": {
+    "foodsAnalyzed": 834,
+    "screened": 1028,
+    "excluded": 28,
+    "pending": 0,
+    "nutrientsRetained": 17,
+    "mean": 0.08885071937375219,
+    "median": 0.07080129948403986,
+    "highestRankedFood": "Carrot, boiled, drained",
+    "mostSupportedSignal": "Iron"
+  }
+}

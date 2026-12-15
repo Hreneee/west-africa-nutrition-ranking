@@ -182,13 +182,11 @@ dashboard/
 
 It demonstrates how the research pipeline could be translated into a public-facing decision-support interface. The prototype includes KPI cards, search and filter controls, score and literature-signal charts, a searchable results table, and interpretation notes.
 
-The dashboard currently uses a hard-coded subset derived from the pre-correction pipeline in:
+### Pipeline snapshot
 
-```text
-dashboard/src/data/sampleDashboardData.ts
-```
+After running the default pipeline and revision diagnostics, run `python3 scripts/export_dashboard.py` from the repository root. Commit `dashboard/src/data/results.json` with the pipeline outputs. Vercel builds the dashboard from this snapshot without Python or a live data service.
 
-This prototype snapshot is not automatically refreshed by the pipeline; use the processed CSV files and the corrected results below for current numerical results. No dashboard deployment accompanies this correction.
+The score histogram covers all 834 foods. The searchable preview shows the top 25 under literature weights and their ranks under three alternative schemes. The heatmap uses the first eight entries. The nutrient filter uses each food’s three largest benchmark percentages. Short names and categories are stored in `foodLabels.json`. Both reviewed yeast entries are excluded, leaving 28 exclusions and zero pending reviews.
 
 Run locally:
 

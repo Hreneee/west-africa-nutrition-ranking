@@ -37,15 +37,11 @@ cd dashboard
 npm run build
 ```
 
-## Replacing Sample Data
+### Pipeline snapshot
 
-The prototype data lives in:
+After running the default pipeline and revision diagnostics, run `python3 scripts/export_dashboard.py` from the repository root. Commit `dashboard/src/data/results.json` with the pipeline outputs. Vercel builds the dashboard from this snapshot without Python or a live data service.
 
-```text
-src/data/sampleDashboardData.ts
-```
-
-Replace `foodRecords`, `nutrientSignals`, and `dashboardSummary` with data parsed from the pipeline CSV outputs when you are ready to connect the real dataset.
+The score histogram covers all 834 foods. The searchable preview shows the top 25 under literature weights and their ranks under three alternative schemes. The heatmap uses the first eight entries. The nutrient filter uses each food’s three largest benchmark percentages. Short names and categories are stored in `foodLabels.json`. Both reviewed yeast entries are excluded, leaving 28 exclusions and zero pending reviews.
 
 ## Visual Asset Attribution
 

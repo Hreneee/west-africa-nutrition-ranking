@@ -1,4 +1,5 @@
 """Refresh the Vercel dashboard snapshot after the default pipeline and diagnostics."""
+from config import RDI
 import csv
 import json
 import statistics
@@ -31,19 +32,25 @@ def main():
     assert len(excluded) == int(summary["foods-excluded-by-eligibility-filter"])
     assert len(pending) == int(summary["foods-pending-manual-review"])
     assert not {r["Code"] for r in excluded + pending}.intersection(scenarios)
+    groups = ["Cereals and grains", "Roots, tubers and plantains", "Legumes", "Vegetables",
+              "Fruit", "Nuts and seeds", "Meat and poultry", "Eggs", "Fish and seafood",
+              "Dairy", "Fats and oils", "Beverages", "Ingredients", "Mixed dishes"]
     coverage = {}
-    for r in read(DATA / "rdi-coverage-top-foods-long.csv"):
-        key = r["nutrient"].splitlines()[0].split(",")[0].split(" (")[0].strip()
-        coverage.setdefault(r["Code"], {})[key] = float(r["percent_rdi"])
+    for row in read(DATA / "wafct-nutrients-filtered.csv"):
+        coverage[row["Code"]] = {
+            nutrient.splitlines()[0].split(",")[0].split(" (")[0].strip(): float(row[nutrient]) / benchmark * 100
+            for nutrient, benchmark in RDI.items() if row.get(nutrient)
+        }
     names = json.loads((DASH / "foodLabels.json").read_text())
     foods = []
-    for r in results[:25]:
+    for r in results:
         code = r["Code"]
         s = scenarios[code]
-        name, category = names.get(code, [r["Food name in English"], code.split("_")[0]])
+        name, category = names.get(code, [r["Food name in English"], groups[int(code[:2]) - 1]])
         nutrients = sorted(coverage[code], key=coverage[code].get, reverse=True)[:3]
         foods.append(dict(id=code, food=name, category=category, rank=int(float(r["rank"])),
-                          finalScore=float(r["topsis_score"]), keyNutrients=nutrients,
+                          scores=dict(rank=float(r["topsis_score"]), equal=float(s["Equal weights score"]),
+                                      half=float(s["Half iron weight score"]), zero=float(s["No iron weight score"])), keyNutrients=nutrients,
                           equal=int(float(s["Equal weights rank"])), half=int(float(s["Half iron weight rank"])),
                           zero=int(float(s["No iron weight rank"]))))
     columns = ["Iron", "Vitamin A", "Copper", "Folate", "Vitamin B12", "Magnesium"]

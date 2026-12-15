@@ -16,7 +16,8 @@ import westAfricaMapUrl from "./assets/west-africa-map.svg";
 
 type ScoreFilter = "All" | "high" | "moderate" | "lower";
 type DirectionalityMode = "weighted" | "desirable" | "undesirable";
-type SortKey = "rank" | "food" | "score" | "equal" | "half" | "zero";
+const models = { rank: "Literature weights", equal: "Equal weights", half: "Half iron weight", zero: "Zero iron weight" };
+type SortKey = keyof typeof models;
 const { dashboardSummary, foodRecords, nutrientSignals, scoreDistribution, rdiNutrients, rdiCoverage } = snapshot;
 type FoodRecord = (typeof foodRecords)[number];
 
@@ -137,22 +138,18 @@ function App() {
         const matchesCategory = categoryFilter === "All" || record.category === categoryFilter;
         const matchesScore =
           scoreFilter === "All" ||
-          (scoreFilter === "high" && record.finalScore >= 0.7) ||
-          (scoreFilter === "moderate" && record.finalScore >= 0.4 && record.finalScore < 0.7) ||
-          (scoreFilter === "lower" && record.finalScore < 0.4);
+          (scoreFilter === "high" && record.scores[sortKey] >= 0.7) ||
+          (scoreFilter === "moderate" && record.scores[sortKey] >= 0.4 && record.scores[sortKey] < 0.7) ||
+          (scoreFilter === "lower" && record.scores[sortKey] < 0.4);
         return matchesSearch && matchesNutrient && matchesCategory && matchesScore;
       })
-      .sort((a, b) => {
-        if (sortKey === "food") return a.food.localeCompare(b.food);
-        if (sortKey === "score") return b.finalScore - a.finalScore;
-        if (sortKey !== "rank") return a[sortKey] - b[sortKey] || a.rank - b.rank;
-        return a.rank - b.rank;
-      });
+      .sort((a, b) => a[sortKey] - b[sortKey] || a.rank - b.rank);
   }, [categoryFilter, descriptionSearch, foodRecords, nutrientFilter, scoreFilter, sortKey]);
 
-  const topFoods = [...filteredFoods].sort((a, b) => a.rank - b.rank).slice(0, 8);
-  const tableFoods = filteredFoods;
-  const maxScore = Math.max(1, ...foodRecords.map((record) => record.finalScore));
+  const topFoods = filteredFoods.slice(0, 8);
+  const tableFoods = filteredFoods.slice(0, 25);
+  const comparisons = (Object.keys(models) as SortKey[]).filter(key => key !== sortKey);
+  const maxScore = 1;
   const mostSupportedSignal = nutrientSignals[0]?.nutrient || dashboardSummary?.mostSupportedSignal || "Iron";
 
   const displayedSignals = useMemo(() => {
@@ -183,7 +180,7 @@ function App() {
 
       <section className="summary-strip" aria-label="Current default run summary">
         <div>
-          <span>Highest-ranked food</span>
+          <span>Top food · literature weights</span>
           <strong>{dashboardSummary?.highestRankedFood ?? "Carrot, boiled, drained"}</strong>
         </div>
         <div>
@@ -195,7 +192,7 @@ function App() {
           <strong>{dashboardSummary.excluded} excluded / {dashboardSummary.pending} pending review</strong>
         </div>
         <div>
-          <span>Score distribution</span>
+          <span>Scores · literature weights</span>
           <strong>Mean {scoreFormatter(dashboardSummary.mean)} / median {scoreFormatter(dashboardSummary.median)}</strong>
         </div>
       </section>
@@ -236,7 +233,7 @@ function App() {
           <div className="section-title-row">
             <div>
               <h2 id="controls-title">Inspection Controls</h2>
-              <p>Filter the 25 highest-ranked foods or switch the nutrient chart by criterion direction.</p>
+              <p>Choose a model to update ranks and scores across 834 foods. Filters narrow the results without renumbering them.</p>
             </div>
             <button className="reset-button" type="button" onClick={resetFilters}>
               Reset
@@ -275,14 +272,9 @@ function App() {
               </select>
             </label>
             <label>
-              <span>Sort table</span>
+              <span>Ranking model</span>
               <select value={sortKey} onChange={(event) => setSortKey(event.target.value as SortKey)}>
-                <option value="rank">Rank ascending</option>
-                <option value="score">Score descending</option>
-                <option value="food">Food description</option>
-                <option value="equal">Equal-weight rank</option>
-                <option value="half">Half-iron rank</option>
-                <option value="zero">Zero-iron rank</option>
+                {Object.entries(models).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
               </select>
             </label>
             <label className="description-search">
@@ -313,8 +305,8 @@ function App() {
           <article className="panel-card priority-card">
             <div className="section-title-row compact">
               <div>
-                <h2>Top Complete-Case Foods</h2>
-                <p>Relative TOPSIS proximity score under the default literature-weighted model.</p>
+                <h2>Top foods · {models[sortKey]}</h2>
+                <p>Highest scores among matching foods. Ranks refer to all 834 foods.</p>
               </div>
               <span className="figure-label">Fig. 01</span>
             </div>
@@ -327,15 +319,15 @@ function App() {
                 </div>
                 {topFoods.map((record) => (
                   <div className="ranked-row" key={record.id}>
-                    <span className="rank-number">{record.rank}</span>
+                    <span className="rank-number">{record[sortKey]}</span>
                     <div className="food-summary">
                       <strong>{record.food}</strong>
                       <small>{record.category} / {record.keyNutrients.join(", ")}</small>
                     </div>
                     <div className="score-bar-wrap">
-                      <div className="score-bar" style={{ width: `${Math.max(4, (record.finalScore / maxScore) * 100)}%` }} />
+                      <div className="score-bar" style={{ width: `${(record.scores[sortKey] / maxScore) * 100}%` }} />
                     </div>
-                    <span className="score-value">{scoreFormatter(record.finalScore)}</span>
+                    <span className="score-value">{scoreFormatter(record.scores[sortKey])}</span>
                   </div>
                 ))}
               </div>
@@ -384,7 +376,7 @@ function App() {
           <article className="panel-card">
             <div className="section-title-row compact">
               <div>
-                <h2>TOPSIS Score Distribution</h2>
+                <h2>TOPSIS scores · literature weights</h2>
                 <p>Food counts across all 834 scores. Each interval includes its lower bound.</p>
               </div>
               <span className="figure-label">Fig. 03</span>
@@ -404,7 +396,7 @@ function App() {
           <article className="panel-card">
             <div className="section-title-row compact">
               <div>
-                <h2>RDI Contribution Matrix</h2>
+                <h2>Daily benchmarks · literature top eight</h2>
                 <p>Percent of each daily benchmark per 100 g, rounded to whole numbers. The unusually high iron values for boiled carrot and onion come from WAFCT and need verification.</p>
               </div>
               <span className="figure-label">Fig. 04</span>
@@ -438,10 +430,10 @@ function App() {
         <section className="panel-card results-card" aria-labelledby="results-title">
           <div className="section-title-row compact">
             <div>
-              <h2 id="results-title">Ranked Candidate Foods</h2>
-              <p>The final three columns show ranks among all 834 foods under alternative weights. Half iron halves the initial weight before rescaling. The listed nutrients have the highest percentages of their daily benchmarks per 100 g.</p>
+              <h2 id="results-title">Ranked foods · {models[sortKey]}</h2>
+              <p>The first rank and score use the selected model. The last three columns compare ranks under the other models. Half iron reduces the initial iron weight by half before rescaling.</p>
             </div>
-            <span className="record-count">{filteredFoods.length} records</span>
+            <span className="record-count">Showing {tableFoods.length} of {filteredFoods.length} matches</span>
           </div>
           <div className="table-wrap">
             <table>
@@ -453,23 +445,19 @@ function App() {
                   <th>Category</th>
                   <th>TOPSIS score</th>
                   <th>Top benchmark nutrients</th>
-                  <th>Equal weights</th>
-                  <th>Half iron</th>
-                  <th>Zero iron</th>
+                  {comparisons.map(key => <th key={key}>{models[key]} rank</th>)}
                 </tr>
               </thead>
               <tbody>
                 {tableFoods.map((record: FoodRecord) => (
                   <tr key={record.id}>
-                    <td>{record.rank}</td>
+                    <td>{record[sortKey]}</td>
                     <td>{record.id}</td>
                     <td>{record.food}</td>
                     <td>{record.category}</td>
-                    <td>{record.finalScore.toFixed(6)}</td>
+                    <td>{record.scores[sortKey].toFixed(6)}</td>
                     <td>{record.keyNutrients.join(", ")}</td>
-                    <td>{record.equal}</td>
-                    <td>{record.half}</td>
-                    <td>{record.zero}</td>
+                    {comparisons.map(key => <td key={key}>{record[key]}</td>)}
                   </tr>
                 ))}
               </tbody>

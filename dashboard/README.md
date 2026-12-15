@@ -41,7 +41,7 @@ npm run build
 
 After running the default pipeline and revision diagnostics, run `python3 scripts/export_dashboard.py` from the repository root. Commit `dashboard/src/data/results.json` with the pipeline outputs. Vercel builds the dashboard from this snapshot without Python or a live data service.
 
-The score histogram covers all 834 foods. The searchable preview shows the top 25 under literature weights and their ranks under three alternative schemes. The heatmap uses the first eight entries. The nutrient filter uses each food’s three largest benchmark percentages. Short names and categories are stored in `foodLabels.json`. Both reviewed yeast entries are excluded, leaving 28 exclusions and zero pending reviews.
+The score histogram covers all 834 foods. The ranking model selector sorts all 834 foods by the selected scenario. The chart and table show the first 8 and 25 matches respectively, with global ranks and scenario-specific scores. Search and filters apply before the display limit. The heatmap and histogram retain the literature-weighted baseline. The nutrient filter uses each food’s three largest benchmark percentages. Short names and categories are stored in `foodLabels.json`. Both reviewed yeast entries are excluded, leaving 28 exclusions and zero pending reviews.
 
 ## Visual Asset Attribution
 

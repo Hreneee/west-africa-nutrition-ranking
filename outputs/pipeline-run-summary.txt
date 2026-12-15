@@ -1,7 +1,7 @@
 missingness-threshold=10.00%
 foods-eligible-before-missingness-filter=1000
-foods-excluded-by-eligibility-filter=26
-foods-pending-manual-review=2
+foods-excluded-by-eligibility-filter=28
+foods-pending-manual-review=0
 nutrients-used-in-topsis=17
 foods-ranked=834
 foods-after-complete-case-filter=834

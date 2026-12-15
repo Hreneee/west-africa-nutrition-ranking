@@ -991,8 +991,8 @@ Code,Food name in English,Scientific name,eligibility_status,eligibility_reason,
 13_028,"Ovaltine powder, fortified",,exclude,"Condiments, spices, additives, sweeteners, or minor-use ingredients; per-100g ranking would overstate relevance.",E006,Project food-candidate eligibility rule; WAFCT code group 13 and food names
 13_026,"Uda (Ethiopian pepper), fruit/seed, dried",Xylopia aethiopica,exclude,"Condiments, spices, additives, sweeteners, or minor-use ingredients; per-100g ranking would overstate relevance.",E006,Project food-candidate eligibility rule; WAFCT code group 13 and food names
 13_003,Vinegar,,exclude,"Condiment used in small amounts, not a standalone food recommendation.",E005,Project food-candidate eligibility rule; WAFCT food name
-13_017,"Yeast, dried",,manual_review,Ambiguous nutrient-dense ingredient/condiment; review before allowing into TOPSIS.,R001,Project food-candidate eligibility rule; WAFCT food name
-13_018,"Yeast extract, Marmite",,manual_review,Ambiguous nutrient-dense ingredient/condiment; review before allowing into TOPSIS.,R001,Project food-candidate eligibility rule; WAFCT food name
+13_017,"Yeast, dried",,exclude,Dried yeast excluded as an ingredient from the standalone food ranking.,OVERRIDE,food-eligibility-overrides.csv
+13_018,"Yeast extract, Marmite",,exclude,Yeast extract (Marmite) excluded as a condiment from the standalone food ranking.,OVERRIDE,food-eligibility-overrides.csv
 14_021,"Babenda-1 (Burkina Faso)*: sauce from green leaves (amaranth, tchénébdo and hibiscus), groundnut powder, rice and onion",,eligible,No exclusion or review rule matched.,,Default project rule
 14_030,"Babenda-2 (Burkina Faso)*: sauce from green leaves (amaranth, hibiscus and spider plant), rice and groundnut powder",,eligible,No exclusion or review rule matched.,,Default project rule
 14_025,"Banakou vand zéédo (Burkina Faso)*: cassava leaf sauce with fish, vegetables and red palm oil",,eligible,No exclusion or review rule matched.,,Default project rule

@@ -11,8 +11,8 @@ The current pipeline uses dashed, threshold-agnostic filenames.
 Latest verified default run:
 
 - Total WAFCT foods screened: `1028`
-- Excluded by eligibility filter: `26`
-- Pending manual review and excluded until resolved: `2`
+- Excluded by eligibility filter: `28`
+- Pending manual review: `0`
 - Eligible before complete-case filtering: `1000`
 - Missingness threshold: `10%`
 - Foods removed for missing retained nutrient data: `166`
@@ -293,13 +293,14 @@ Default statuses:
 - `exclude`: excluded before missingness filtering and TOPSIS.
 - `manual_review`: excluded before TOPSIS until resolved by override.
 
-Example override:
+### Eligibility decisions (December 14, 2026)
 
-|  Code | Eligibility Status | Reason | Reviewed By | Review Date |
-|---|---|---|---|---|
-|`13_017`| `eligible` | Approved as intentionally analyzed nutrient-dense ingredient. | Irene | `2026-05-03` |
-| `13_018` | `exclude` | Condiment or yeast extract; not a standalone food recommendation. | Irene | `2026-05-03` |
+| Code | Food | Decision |
+|---|---|---|
+| `13_017` | Yeast, dried | Exclude as an ingredient |
+| `13_018` | Yeast extract, Marmite | Exclude as a condiment |
 
+Both decisions are recorded in `data/processed/food-eligibility-overrides.csv`. The full rerun at the 10% threshold confirmed 28 exclusions and no pending reviews. Both entries were already withheld while pending, so all 834 scores and ranks and all 17 nutrient weights are unchanged.
 
 After editing the override file, rerun:
 
@@ -324,13 +325,6 @@ The current default rules exclude clear non-recommendable entries such as:
 - vinegar
 - code group `13` condiments, spices, additives, sweeteners, and minor-use ingredients
 - Ovaltine beverage/powder products
-
-Manual review currently flags:
-
-- `Yeast, dried`
-- `Yeast extract, Marmite`
-
-Manual review is intentionally small. If you decide a flagged item should enter the ranking, add a single row to `food-eligibility-overrides.csv` and rerun the pipeline. This avoids manually editing the entire screened food table.
 
 ### Step 3: Missing Data Filtering
 

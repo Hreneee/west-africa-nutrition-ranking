@@ -1,10 +1,6 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App";
-import "./styles.css";
-
-ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+const view = import.meta.env.VITE_TABLEAU_VIEW?.trim() ?? 'https://public.tableau.com/views/Nutrition-Library/Overview'
+if (/^https:\/\/public\.tableau\.com\/views\/[\w.-]+\/[\w.-]+$/.test(view || '')) {
+  import('./publication').then(({ mount }) => mount(view))
+} else {
+  import('./legacy')
+}

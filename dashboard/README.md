@@ -1,6 +1,10 @@
 # Multi-Criteria Decision Analysis for Nutrition Prioritization in West Africa
 
-One-page React + TypeScript + Vite dashboard prototype for presenting the nutrition-ranking pipeline as an accessible decision-support work sample.
+## Production
+
+[The existing Vercel site](https://west-africa-nutrition-ranking-dashb.vercel.app/) embeds [Nutrition-Library](https://public.tableau.com/views/Nutrition-Library/Overview) via Tableau Embedding API v3. Publish updates over the same Tableau workbook to refresh all four views. Preserve the sheet names and check access signed out. The page selector switches Tableau sheets and links directly to the selected view. On small screens the fixed workbook scrolls horizontally.
+
+To change the workbook, set VITE_TABLEAU_VIEW to its public Overview URL without query parameters and rebuild. Set it to legacy to restore the React dashboard. Test in preview before merging dashboard changes into main. Keep the existing Vercel project and domain.
 
 ## Run Locally
 

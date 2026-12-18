@@ -2,25 +2,31 @@
 body{margin:0;color:#232b1e;background:#fff;font:16px/1.6 "Helvetica Neue",Arial,sans-serif}
 #root{width:min(1120px,92%);margin:auto}
 header,.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;padding:18px 0;border-bottom:1px solid #bccbc8}
-header span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+header span{font-size:15px;font-weight:600;letter-spacing:-.01em}
 a{color:#365523;text-underline-offset:4px}
 .intro{padding:24px 0 4px}
-h1,h2{font:600 clamp(32px,4vw,48px)/1.08 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em;margin:0}
+h1{font:600 clamp(32px,4vw,48px)/1.08 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em;margin:0}
 .intro p{font-size:clamp(17px,1.6vw,21px);max-width:74ch;color:#4d5246}
-.tools{border:0}
+.tools{border:0;padding:4px 0 8px}
 #frame{overflow:auto;background:white}
-#status,aside{padding:18px 24px;background:#fff9df}
-aside{margin:24px 0 44px}
-.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
-h2{font-size:26px}
+#status{padding:18px 24px;background:#fff9df}
 footer{margin:42px 0;border-top:1px solid #bccbc8;padding-top:20px;font-size:13px}
 .compact{display:none}
 @media(max-width:1200px){.compact{display:block;font-size:14px}}
-@media(max-width:760px){.notes{display:block}article{margin-bottom:32px}}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-button{background:#f4f5ef;color:#365523;font:inherit;font-weight:600;border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
-button:hover{background:#f9edbb}
-button[aria-pressed=true]{background:#365523;color:white}
-button:disabled{cursor:progress}
-@media(max-width:560px){nav{display:grid;grid-template-columns:1fr 1fr;width:100%}}
+
+nav{display:flex;gap:clamp(18px,3vw,36px)}
+nav button{background:none;border:0;color:#565d50;font:500 15px/1.4 "Helvetica Neue",Arial,sans-serif;padding:12px 0;cursor:pointer;position:relative}
+nav button:hover,nav button[aria-pressed=true]{color:#365523}
+nav button::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:transparent}
+nav button:hover::after{background:#d9dbcb}
+nav button[aria-pressed=true]::after{background:#a27e15}
+nav button:focus-visible{outline:2px solid #365523;outline-offset:3px}
+nav button:disabled{cursor:progress}
+@media(max-width:560px){
+  header{font-size:12px;gap:6px}
+  header span{font-size:14px}
+  nav{width:100%;justify-content:space-between;gap:6px;flex-wrap:wrap}
+  nav button{font-size:clamp(12px,3.4vw,15px)}
+  .tools{gap:16px}
+}
 tableau-viz{display:block;min-width:1104px}

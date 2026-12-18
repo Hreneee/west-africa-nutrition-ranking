@@ -1,18 +1,18 @@
 *{box-sizing:border-box}
 body{margin:0;color:#232b1e;background:#fff;font:16px/1.6 "Helvetica Neue",Arial,sans-serif}
-#root{width:min(1120px,92%);margin:auto}
+/* Tableau places sheet content 32px inside its fixed 1104px canvas. */
+#root{width:min(1040px,100% - 64px);margin:auto}
 header,.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;padding:18px 0;border-bottom:1px solid #bccbc8}
 header span{font-size:15px;font-weight:600;letter-spacing:-.01em}
 a{color:#365523;text-underline-offset:4px}
-.intro{padding:24px 0 4px}
+.intro{padding:24px 0 12px}
 h1{font:600 clamp(32px,4vw,48px)/1.08 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em;margin:0}
-.intro p{font-size:clamp(17px,1.6vw,21px);max-width:74ch;color:#4d5246}
 .tools{border:0;padding:4px 0 8px}
-#frame{overflow:auto;background:white}
+#frame{margin-inline:-32px;overflow:auto;background:white}
 #status{padding:18px 24px;background:#fff9df}
 footer{margin:42px 0;border-top:1px solid #bccbc8;padding-top:20px;font-size:13px}
 .compact{display:none}
-@media(max-width:1200px){.compact{display:block;font-size:14px}}
+@media(max-width:1103px){.compact{display:block;font-size:14px}}
 
 nav{display:flex;gap:clamp(18px,3vw,36px)}
 nav button{background:none;border:0;color:#565d50;font:500 15px/1.4 "Helvetica Neue",Arial,sans-serif;padding:12px 0;cursor:pointer;position:relative}
@@ -26,7 +26,7 @@ nav button:disabled{cursor:progress}
   header{font-size:12px;gap:6px}
   header span{font-size:14px}
   nav{width:100%;justify-content:space-between;gap:6px;flex-wrap:wrap}
-  nav button{font-size:clamp(12px,3.4vw,15px)}
+  nav button{font-size:clamp(12px,3.2vw,15px)}
   .tools{gap:16px}
 }
 tableau-viz{display:block;min-width:1104px}

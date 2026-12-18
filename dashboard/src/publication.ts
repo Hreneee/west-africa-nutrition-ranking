@@ -3,27 +3,24 @@ import './publication.css'
 export function mount(view: string) {
   const root = document.querySelector('#root')!
   root.innerHTML = `
-    <header><span>West Africa nutrition research</span>
+    <header><span>Explore how research on nutrient deficiencies informs the ranking of foods in West Africa.</span>
       <a href="https://github.com/Hreneee/west-africa-nutrition-ranking">GitHub repository ↗</a></header>
     <main>
       <section class="intro">
         <h1>Food priorities in West Africa</h1>
-        <p>Explore how research on nutrient deficiencies informs the ranking of foods in West Africa.</p>
       </section>
-      <div class="tools"><nav aria-label="Dashboard pages"></nav>
-        <a class="direct">Open in Tableau Public ↗</a></div>
-      <p class="compact">Scroll across the workbook or open it in Tableau Public for more space.</p>
+      <div class="tools"><nav aria-label="Dashboard pages"></nav></div>
+      <p class="compact">Scroll horizontally to see the full dashboard.</p>
       <div id="status" role="status">Loading the Tableau workbook…</div>
       <div id="frame" tabindex="0" role="region" aria-label="Tableau nutrition analysis"></div>
     </main>
     <footer>Adapted from Vincent et al., <a href="https://doi.org/10.4060/ca7779b">FAO/INFOODS Food Composition Table for Western Africa (2019)</a>. © FAO 2020.
     <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/igo/">CC BY-NC-SA 3.0 IGO</a>. Independent analysis. No FAO endorsement implied.</footer>`
-  root.querySelector<HTMLAnchorElement>('.direct')!.href = view
   const frame = document.querySelector<HTMLElement>('#frame')!
   const status = document.querySelector<HTMLElement>('#status')!
   const pages = ['Overview', 'Food explorer', 'Literature', 'Sensitivity']
   const nav = root.querySelector('nav')!
-  const direct = root.querySelector<HTMLAnchorElement>('.direct')!
+  let currentView = view
   const viz = document.createElement('tableau-viz') as HTMLElement & {
     workbook: { activateSheetAsync(name: string): Promise<unknown> }
   }
@@ -41,7 +38,8 @@ export function mount(view: string) {
       } catch {
         viz.setAttribute('src', url)
       } finally {
-        direct.href = url
+        currentView = url
+        frame.scrollLeft = 0
         buttons.forEach(b => {
           b.disabled = false
           b.setAttribute('aria-pressed', String(b === button))
@@ -56,7 +54,7 @@ export function mount(view: string) {
     frame.hidden = true
     status.textContent = 'The embedded workbook is unavailable. '
     const link = document.createElement('a')
-    link.href = direct.href
+    link.href = currentView
     link.textContent = 'View it directly on Tableau Public ↗'
     status.append(link)
   }
